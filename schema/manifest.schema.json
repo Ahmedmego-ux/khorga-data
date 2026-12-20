@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khorga manifest",
+  "type": "object",
+  "required": ["version", "generated_at", "cities", "files", "totals"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string"},
+    "currency": {"type": "string"},
+    "attribution": {"type": "string"},
+    "cities": {"type": "array", "items": {"type": "object", "required": ["id", "path"],
+      "properties": {"id": {"type": "string"}, "name_ar": {"type": "string"}, "path": {"type": "string"}}}},
+    "files": {"type": "array", "items": {"type": "object", "required": ["path", "sha256", "bytes"],
+      "properties": {"path": {"type": "string"}, "sha256": {"type": "string"}, "bytes": {"type": "integer"},
+                     "places_count": {"type": "integer"}, "outings_count": {"type": "integer"},
+                     "districts": {"type": "array"}}}},
+    "totals": {"type": "object", "required": ["places", "outings", "bytes"]}
+  }
+}

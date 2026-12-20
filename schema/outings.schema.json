@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khorga outings file",
+  "type": "object",
+  "required": ["count", "outings"],
+  "properties": {
+    "attribution": {"type": "string"},
+    "count": {"type": "integer"},
+    "outings": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "title", "district", "budget_band", "steps", "status"],
+      "properties": {
+        "id": {"type": "string"}, "title": {"type": "string"}, "district": {"type": "string"},
+        "budget_band": {"type": "integer", "minimum": 1, "maximum": 4},
+        "total_cost_egp": {"type": "object"}, "duration_min": {"type": "integer"},
+        "group": {"type": "object"}, "best_time": {"type": "array", "items": {"type": "string"}},
+        "steps": {"type": "array", "minItems": 2, "maxItems": 5, "items": {
+          "type": "object", "required": ["order", "place_id", "activity"],
+          "properties": {"order": {"type": "integer"}, "place_id": {"type": "string"},
+                         "activity": {"type": "string"}, "duration_min": {"type": "integer"},
+                         "cost_egp": {"type": "object"}}}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "created_by": {"type": "string"}, "approved_at": {"type": "string"},
+        "status": {"enum": ["published", "draft"]}
+      }
+    }}
+  }
+}

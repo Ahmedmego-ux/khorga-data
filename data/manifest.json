@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-20T14:27:48Z",
+ "currency": "EGP",
+ "attribution": "Places data (c) Overture Maps Foundation, overturemaps.org, CDLA-Permissive-2.0 (seed release 2026-12-16.0). Outings curated by the Khorga team.",
+ "cities": [
+  {
+   "id": "cairo",
+   "name_ar": "القاهرة",
+   "path": "data/places/cairo.json"
+  },
+  {
+   "id": "giza",
+   "name_ar": "الجيزة",
+   "path": "data/places/giza.json"
+  },
+  {
+   "id": "alexandria",
+   "name_ar": "الإسكندرية",
+   "path": "data/places/alexandria.json"
+  }
+ ],
+ "files": [
+  {
+   "path": "data/places/cairo.json",
+   "sha256": "50ef615971b5be1559b814f9e4ed1be93928b15761195b264f573b05af286068",
+   "bytes": 684048,
+   "places_count": 921,
+   "districts": [
+    {
+     "id": "zamalek",
+     "name_ar": "الزمالك",
+     "places": 220
+    },
+    {
+     "id": "downtown",
+     "name_ar": "وسط البلد",
+     "places": 230
+    },
+    {
+     "id": "heliopolis",
+     "name_ar": "مصر الجديدة",
+     "places": 241
+    },
+    {
+     "id": "maadi",
+     "name_ar": "المعادي",
+     "places": 230
+    }
+   ]
+  },
+  {
+   "path": "data/places/giza.json",
+   "sha256": "3e5be1df1904e968644cf2ee12c076d3b5da9143d296e231c60982699c09f38d",
+   "bytes": 1017738,
+   "places_count": 1362,
+   "districts": [
+    {
+     "id": "october6",
+     "name_ar": "6 أكتوبر",
+     "places": 202
+    },
+    {
+     "id": "sheikh_zayed",
+     "name_ar": "الشيخ زايد",
+     "places": 240
+    },
+    {
+     "id": "haram",
+     "name_ar": "الهرم",
+     "places": 240
+    },
+    {
+     "id": "faisal",
+     "name_ar": "فيصل",
+     "places": 240
+    },
+    {
+     "id": "dokki",
+     "name_ar": "الدقي",
+     "places": 220
+    },
+    {
+     "id": "mohandessin",
+     "name_ar": "المهندسين",
+     "places": 220
+    }
+   ]
+  },
+  {
+   "path": "data/places/alexandria.json",
+   "sha256": "1dd2e4b63a77160b89727cf919bd48ea4200fc854e41e9c88a91dc8b78a05a4e",
+   "bytes": 1159117,
+   "places_count": 1554,
+   "districts": [
+    {
+     "id": "mansheya",
+     "name_ar": "المنشية ووسط البلد",
+     "places": 240
+    },
+    {
+     "id": "sidi_gaber",
+     "name_ar": "سيدي جابر",
+     "places": 240
+    },
+    {
+     "id": "smouha",
+     "name_ar": "سموحة",
+     "places": 144
+    },
+    {
+     "id": "stanley",
+     "name_ar": "ستانلي",
+     "places": 240
+    },
+    {
+     "id": "cleopatra",
+     "name_ar": "كليوباترا",
+     "places": 160
+    },
+    {
+     "id": "mandara",
+     "name_ar": "المندرة",
+     "places": 77
+    },
+    {
+     "id": "montazah",
+     "name_ar": "المنتزه",
+     "places": 240
+    },
+    {
+     "id": "agami",
+     "name_ar": "العجمي",
+     "places": 213
+    }
+   ]
+  },
+  {
+   "path": "data/outings.json",
+   "sha256": "1068505778d58dd08906e577cabd8fc54b94e995144dbacccf769ad07e717f1b",
+   "bytes": 84354,
+   "outings_count": 115
+  }
+ ],
+ "totals": {
+  "places": 3837,
+  "outings": 115,
+  "bytes": 2945257
+ }
+}

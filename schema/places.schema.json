@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Khorga places file (one per governorate)",
+  "type": "object",
+  "required": ["city", "districts", "places", "attribution"],
+  "properties": {
+    "city": {"enum": ["cairo", "giza", "alexandria"]},
+    "city_ar": {"type": "string"},
+    "attribution": {"type": "string"},
+    "districts": {"type": "array", "items": {"type": "object", "required": ["id", "name_ar"],
+      "properties": {"id": {"type": "string"}, "name_ar": {"type": "string"}}}},
+    "places": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "name", "category", "district", "city", "lat", "lng", "status", "geo_source"],
+      "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "name_ar": {"type": ["string", "null"]},
+        "category": {"enum": ["restaurant", "cafe", "nightlife", "park", "culture", "cinema", "mall", "fun", "fitness", "outdoor"]},
+        "district": {"type": "string"}, "city": {"type": "string"},
+        "address": {"type": ["string", "null"]},
+        "lat": {"type": "number"}, "lng": {"type": "number"},
+        "price_band": {"type": ["integer", "null"], "minimum": 1, "maximum": 4},
+        "avg_cost_egp": {"type": ["object", "null"]},
+        "duration_min": {"type": ["integer", "null"]},
+        "indoor": {"type": "boolean"},
+        "best_time": {"type": "array", "items": {"type": "string"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "hours": {"type": ["object", "null"]}, "hours_verified": {"type": "boolean"},
+        "booking": {"type": "object"}, "links": {"type": "object"}, "photos": {"type": "array"},
+        "geo_source": {"type": "object", "required": ["provider", "release", "confidence"],
+          "properties": {"provider": {"type": "string"}, "release": {"type": "string"},
+                         "confidence": {"type": "number", "minimum": 0, "maximum": 1}}},
+        "price_source": {"type": "string"}, "needs_curation": {"type": "boolean"},
+        "status": {"enum": ["published", "draft"]}
+      }
+    }}
+  }
+}
