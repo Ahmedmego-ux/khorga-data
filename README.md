@@ -1,83 +1,80 @@
-# خروجة — مصدر البيانات (Khorga Data)
+# Khorga Data · خطة خروجة
 
-أماكن حقيقية وخروجات جاهزة لتطبيق «خطة خروجة»: القاهرة، الجيزة، الإسكندرية. التطبيق بيقرأ من هنا مباشرة، فأي إضافة بتظهر للناس من غير تحديث من المتجر.
+An open data catalog of real places and ready-made outings in Egypt, used by the **Khorga Plan** Flutter app ([`Ahmedmego-ux/khorga-plan`](https://github.com/Ahmedmego-ux/khorga-plan)).
+The app reads it straight from this repository over jsDelivr, so new places and outings reach people without an app update.
 
-- الأماكن: 3,837
-- الخروجات: 115
-- المناطق: 18 منطقة في 3 محافظات
-- المصدر: Overture Maps Places، إصدار `2026-12-16.0`، ترخيص CDLA-Permissive-2.0 / Apache-2.0
-- التكلفة: صفر. مفيش API مدفوع، مفيش سيرفر، مفيش كارت بنكي.
+| | |
+| --- | --- |
+| Places | **3,837** |
+| Ready-made outings | **115** |
+| Districts | **18** across 3 governorates (Cairo, Giza, Alexandria) |
+| Place source | Overture Maps Places, release `2026-12-16.0` |
+| Serving | jsDelivr (static, free, no API keys, no server) |
 
-## الملفات
-
-```
-data/manifest.json            الأرقام + الإصدار + sha256 لكل ملف
-data/places/cairo.json        921 مكان  (الزمالك، وسط البلد، مصر الجديدة، المعادي)
-data/places/giza.json         1,362 مكان (6 أكتوبر، الشيخ زايد، الهرم، فيصل، الدقي، المهندسين)
-data/places/alexandria.json   1,554 مكان (المنشية، سيدي جابر، سموحة، ستانلي، كليوباترا، المندرة، المنتزه، العجمي)
-data/outings.json             115 خروجة
-schema/*.schema.json          JSON Schema لكل نوع ملف
-tools/build_seed.py           إعادة بناء الأماكن من Overture (بيسيب الخروجات)
-tools/approve.py              CSV من الشيت → خروجات منشورة
-tools/validate.py             فحص التكامل والمراجع
-.github/workflows/validate.yml فحص تلقائي على أي تعديل
-```
-
-الملفات مقسومة محافظة محافظة عشان حجم أي ملف يفضل حوالي 1 ميجا، والتطبيق ينزّل اللي محتاجه بس.
-
-## إزاي التطبيق بيقرأ
-
-1. `data/manifest.json` (الإصدار + الملفات + الـsha).
-2. لو الإصدار أحدث: ينزّل ملفات المحافظات اللي بيعرضها + `data/outings.json`.
-3. يتحقق من الـsha، يكتب في SQLite، ويشتغل من الكاش لو النت قطع.
-4. أول تشغيل أوفلاين: نسخة مبنية في التطبيق (`assets/catalog_seed.json`).
-
-بعد الرفع على GitHub، الرابط المجاني عبر jsDelivr:
+## Files
 
 ```
-https://cdn.jsdelivr.net/gh/AhmedMego-ux/khorga-data@main/data/manifest.json
-https://cdn.jsdelivr.net/gh/AhmedMego-ux/khorga-data@main/data/places/cairo.json
+data/manifest.json            version, file list, byte sizes and sha256 for every file
+data/places/cairo.json        921 places  (Zamalek, Downtown, Heliopolis, Maadi)
+data/places/giza.json         1,362 places (6th of October, Sheikh Zayed, Haram, Faisal, Dokki, Mohandessin)
+data/places/alexandria.json   1,554 places (Mansheya, Sidi Gaber, Smouha, Stanley, Cleopatra, Mandara, Montazah, Agami)
+data/outings.json             115 curated outings
+schema/*.schema.json          JSON Schema for each file type
+tools/build_seed.py           rebuild the places from Overture (keeps outings untouched)
+tools/approve.py              reviewed CSV → published outings
+tools/validate.py             integrity and reference checks
+.github/workflows/validate.yml runs the validator on every change under data/
 ```
 
-## الحقول المهمة
+Places are split per governorate so no single file gets much past 1 MB, and the app downloads only the governorates it shows.
 
-**Place:** `id`, `name`, `name_ar`, `category`, `district`, `city`, `address`, `lat`, `lng`, `price_band` (1..4), `avg_cost_egp {min,max}`, `duration_min`, `indoor`, `best_time[]`, `tags[]`, `hours`, `hours_verified`, `booking {required,phone,url}`, `links {website,instagram}`, `photos[]`, `geo_source {provider,release,confidence}`, `price_source`, `needs_curation`, `status`.
+## Data shape
 
-**Outing:** `id`, `title` (مصري), `district`, `budget_band` (1..4), `total_cost_egp`, `duration_min`, `group {min,max}`, `best_time[]`, `steps[{order,place_id,activity,duration_min,cost_egp}]`, `tags[]`, `created_by`, `approved_at`, `status`.
+**manifest.json** — `version`, `generated_at`, `currency`, `attribution`, `cities[]`, `files[]` (path, sha256, bytes, counts, districts) and `totals`.
 
-**التصنيفات:** restaurant, cafe, nightlife, park, culture, cinema, mall, fun, fitness, outdoor.
+**Place** — `id`, `name`, `name_ar`, `category`, `district`, `city`, `address`, `lat`, `lng`, `price_band` (1–4), `avg_cost_egp {min,max}`, `duration_min`, `indoor`, `best_time[]`, `tags[]`, `hours`, `hours_verified`, `booking {required,phone,url}`, `links {website,instagram}`, `photos[]`, `geo_source {provider,release,confidence}`, `price_source`, `needs_curation`, `status`.
 
-## إزاي نضيف داتا
+**Outing** — `id`, `title`, `district`, `budget_band` (1–4), `total_cost_egp`, `duration_min`, `group {min,max}`, `best_time[]`, `steps[{order,place_id,activity,duration_min,cost_egp}]`, `tags[]`, `created_by`, `approved_at`, `status`.
 
-- **خروجة من مستخدم**: Google Form → Sheet. بعد المراجعة صدّر CSV فيه `status,title,district,group_min,group_max,best_time,tags,steps`، وشغّل:
+**Categories** — restaurant (1,464), cafe (1,251), fitness (380), culture (259), mall (124), nightlife (107), park (90), outdoor (79), cinema (45), fun (38).
+
+## How the app consumes it
+
+1. Reads `data/manifest.json` and compares `version` with its stored copy.
+2. If newer, downloads the governorate files it needs plus `data/outings.json`.
+3. Verifies the sha256 and byte size of every file before accepting it, then stores it locally (SQLite on mobile).
+4. Falls back to the last stored copy when offline; a seed copy of the catalog ships inside the app for the very first launch.
+
+Public URLs:
+
+```
+https://cdn.jsdelivr.net/gh/Ahmedmego-ux/khorga-data@main/data/manifest.json
+https://cdn.jsdelivr.net/gh/Ahmedmego-ux/khorga-data@main/data/outings.json
+https://cdn.jsdelivr.net/gh/Ahmedmego-ux/khorga-data@main/data/places/cairo.json
+```
+
+## Updating the data
+
+- **New outing from a review queue** — export the approved rows as CSV with `status,title,district,group_min,group_max,best_time,tags,steps`, then:
+
+  ```bash
+  python3 tools/approve.py --csv approved.csv
+  ```
+
+  The script checks the district and every place reference, appends the outing, updates the counts, and recomputes sha256 and the manifest version.
+- **New place** — edit the governorate file directly, then run `python3 tools/validate.py data`.
+- **Refresh from Overture** — `python3 tools/build_seed.py` reads the release from S3 and rebuilds the places, leaving outings untouched.
+
+## Validation
 
 ```bash
-python3 tools/approve.py --csv approved.csv
+python3 tools/validate.py data
+# files=4 places=3837 outings=115 districts=18 errors=0
 ```
 
-السكربت بيتحقق من المنطقة والأماكن، بيضيف الخروجة، بيحدّث `count`، وبيعيد حساب الـsha والإصدار في المانيفست.
-- **مكان جديد**: تعديل ملف المحافظة مباشرة، ثم `python3 tools/validate.py data`.
-- **تحديث من Overture**: `python3 tools/build_seed.py` (بيقرأ من S3 مباشرة، وبيعيد بناء الأماكن ويسيب الخروجات).
+It checks sha256 and size against the manifest, duplicate ids, unknown districts, unknown categories, dangling `place_id` references in outings, and schema shape. CI runs the same check on every push that touches `data/`.
 
-## قواعد الجودة
+## Attribution and limits
 
-- حد الثقة من Overture: 0.65–0.7 للمناطق الكثيفة، 0.6 للمناطق الرقيقة (6 أكتوبر، المعادي، الإسكندرية)، والرقم مسجّل في `geo_source.confidence` لكل مكان. 1,210 مكان تحت 0.8 وده متوقع.
-- المقفول مستبعد (`permanently_closed` / `temporarily_closed`).
-- تكرار: نفس الاسم في نفس المنطقة في أقل من 150 متر بيتشال، وأي مكانين من نفس النوع في أقل من 40 متر بيتحسبوا واحد.
-- شركات ومصانع ومكتبات أدوات مكتبية وسوبر ماركت وأسماء منتجعات خارج النطاق (مراسي، الساحل، الجونة، شرم، الغردقة) مستبعدة.
-- الأسعار والمواعيد تقديرية (`price_source: category_default`, `hours: null`)، و`needs_curation: true` لحد المراجعة البشرية.
-- مفيش صور في v1.
-
-## الترخيص
-
-- الأماكن: Overture Maps Foundation، CDLA-Permissive-2.0 وApache-2.0. لازم يظهر في التطبيق: `Places data © Overture Maps Foundation`.
-- ممنوع نسخ أسماء أو عناوين أو تقييمات من Google Maps (شروطهم 3.2.3 بتمنع ده).
-- أي صورة مستخدم تتنشر تحتاج موافقة صريحة + كريدت.
-
-## الرفع
-
-```bash
-git init && git add . && git commit -m "data: 3837 places, 115 outings"
-git remote add origin git@github.com:AhmedMego-ux/khorga-data.git
-git push -u origin main
-```
+- Places data © Overture Maps Foundation ([overturemaps.org](https://overturemaps.org)), CDLA-Permissive-2.0 / Apache-2.0. Outings curated for Khorga.
+- **Prices are estimates**, derived from the price band and category; the app labels them as estimates. Opening hours are mostly unverified (`hours_verified`), and rows flagged `needs_curation` should be treated as draft.
