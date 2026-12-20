@@ -1,6 +1,6 @@
 {
- "version": 1,
- "generated_at": "2026-12-20T14:27:48Z",
+ "version": 2,
+ "generated_at": "2026-12-20T17:16:58Z",
  "currency": "EGP",
  "attribution": "Places data (c) Overture Maps Foundation, overturemaps.org, CDLA-Permissive-2.0 (seed release 2026-12-16.0). Outings curated by the Khorga team.",
  "cities": [
@@ -137,14 +137,14 @@
   },
   {
    "path": "data/outings.json",
-   "sha256": "1068505778d58dd08906e577cabd8fc54b94e995144dbacccf769ad07e717f1b",
-   "bytes": 84354,
-   "outings_count": 115
+   "sha256": "d7bf3461438e4ea1bb6baad26de02be7e27a425f18ac2f6e2cc151bc9c554587",
+   "bytes": 87515,
+   "outings_count": 120
   }
  ],
  "totals": {
   "places": 3837,
-  "outings": 115,
-  "bytes": 2945257
+  "outings": 120,
+  "bytes": 2948418
  }
 }
