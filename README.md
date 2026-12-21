@@ -6,7 +6,7 @@ The app reads it straight from this repository over jsDelivr, so new places and 
 | | |
 | --- | --- |
 | Places | **3,837** |
-| Ready-made outings | **120** |
+| Ready-made outings | **125** |
 | Districts | **18** across 3 governorates (Cairo, Giza, Alexandria) |
 | Place source | Overture Maps Places, release `2026-12-16.0` |
 | Serving | jsDelivr (static, free, no API keys, no server) |
@@ -18,7 +18,7 @@ data/manifest.json            version, file list, byte sizes and sha256 for ever
 data/places/cairo.json        921 places  (Zamalek, Downtown, Heliopolis, Maadi)
 data/places/giza.json         1,362 places (6th of October, Sheikh Zayed, Haram, Faisal, Dokki, Mohandessin)
 data/places/alexandria.json   1,554 places (Mansheya, Sidi Gaber, Smouha, Stanley, Cleopatra, Mandara, Montazah, Agami)
-data/outings.json             120 curated outings
+data/outings.json             125 curated outings
 schema/*.schema.json          JSON Schema for each file type
 tools/build_seed.py           rebuild the places from Overture (keeps outings untouched)
 tools/approve.py              reviewed CSV → published outings
@@ -69,7 +69,7 @@ https://cdn.jsdelivr.net/gh/Ahmedmego-ux/khorga-data@main/data/places/cairo.json
 
 ```bash
 python3 tools/validate.py data
-# files=4 places=3837 outings=120 districts=18 errors=0
+# files=4 places=3837 outings=125 districts=18 errors=0
 ```
 
 It checks sha256 and size against the manifest, duplicate ids, unknown districts, unknown categories, dangling `place_id` references in outings, and schema shape. CI runs the same check on every push that touches `data/`.
